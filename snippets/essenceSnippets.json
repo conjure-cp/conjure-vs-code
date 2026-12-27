@@ -7,9 +7,17 @@
         ],
         "body": [
             "forAll ${2:pattern} : ${1:domain} .",
+            "\t$0"
+        ],
+        "description": "forAll over a domain"
+    },
+    "forAll in": {
+        "prefix": "forAllIn",
+        "body": [
             "forAll ${2:pattern} in ${1:expression} .",
             "\t$0"
-        ]
+        ],
+        "description": "forAll over a collection"
     },
     "exists": {
         "prefix": [
@@ -17,8 +25,39 @@
         ],
         "body": [
             "exists ${2:pattern} : ${1:domain} .",
+            "\t$0"
+        ],
+        "description": "exists over a domain"
+    },
+    "exists in": {
+        "prefix": "existsIn",
+        "body": [
             "exists ${2:pattern} in ${1:expression} .",
             "\t$0"
-        ]
+        ],
+        "description": "exists over a collection"
+    },
+    "given": {
+        "prefix": "given",
+        "body": "given ${1:name} : ${2:domain}$0",
+        "description": "Declare a parameter"
+    },
+    "find": {
+        "prefix": "find",
+        "body": "find ${1:name} : ${2:domain}$0",
+        "description": "Declare a decision variable"
+    },
+    "letting": {
+        "prefix": "letting",
+        "body": "letting ${1:name} be ${2:expression}$0",
+        "description": "Define a constant"
+    },
+    "List comprehension over a domain": {
+        "prefix": "comprehension",
+        "body": "[ ${1:expression} | ${2:i} : ${3:domain} ]$0"
+    },
+    "List comprehension over a collection": {
+        "prefix": "comprehensionFrom",
+        "body": "[ ${1:expression} | ${2:i} <- ${3:collection} ]$0"
     }
 }
